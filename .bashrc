@@ -285,6 +285,7 @@ if [ -d "$HOMEBREW_PREFIX" ]; then # To simulate the brew shellenv command.
     export INFOPATH="${HOMEBREW_PREFIX}/share/info:${INFOPATH:-}"
 fi
 export HOMEBREW_NO_AUTO_UPDATE=1
+export HOMEBREW_CASK_OPTS="--appimagedir=$VOCAL"
 export HISTFILE=~/.bash_history
 # NOTE: Start of setting LC_ALL
 # tmp="$(locale -a | grep -iE 'c\.utf|en_us\.utf')"
