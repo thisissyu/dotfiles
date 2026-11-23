@@ -108,9 +108,15 @@ addToPATH "${HOME}/.local/bin"
 # ===
 # === No sequences, but put them last.
 # ===
+if [ -d "$HOMEBREW_PREFIX" ]; then
+    addToPATH "${HOMEBREW_PREFIX}/opt/rustup/bin"
+    if [ "$UNAME" = Darwin ]; then
+        # brew install gnu-sed
+        addToPATH "${HOMEBREW_PREFIX}/opt/gnu-sed/libexec/gnubin"
+    fi
+fi
 # addToPATH /var/lib/flatpak/exports/bin  # Not needed.
 # addToPATH "$HOME"/.local/kitty.app/bin
-addToPATH "${HOMEBREW_PREFIX}/opt/rustup/bin"
 addToPATH "${HOME}/.cargo/bin"
 # In case if the fzf is manually installed.
 # addToPATH "$HOME"/.fzf/bin
@@ -119,10 +125,6 @@ addToPATH "${HOME}/.cargo/bin"
 #     GOPATH="${_go%/*/*}/gopath"
 #     addToPATH "${GOPATH}/bin"
 # fi
-if [ -d "$HOMEBREW_PREFIX" ] && [ "$UNAME" = Darwin ]; then
-    # brew install gnu-sed
-    addToPATH "${HOMEBREW_PREFIX}/opt/gnu-sed/libexec/gnubin"
-fi
 addToPATH "${HOME}/.local/share/bob/nvim-bin"
 
 # ===
